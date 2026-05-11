@@ -2,15 +2,16 @@
 
 namespace App\Filament\Admin\Resources;
 
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Textarea;
 use App\Filament\Admin\Resources\PemeriksaanResource\Pages;
+use App\Filament\Admin\Resources\PemeriksaanResource\RelationManagers;
 use App\Models\Pemeriksaan;
+use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class PemeriksaanResource extends Resource
 {
@@ -22,10 +23,19 @@ class PemeriksaanResource extends Resource
     {
         return $form
             ->schema([
-                Select::make('pasien_id')->relationship('pasien', 'nama')->required(),
-                Select::make('dokter_id')->relationship('dokter', 'nama')->required(),
-                DatePicker::make('tanggal_periksa')->required(),
-                Textarea::make('keluhan')->required(),
+                Forms\Components\TextInput::make('pasien_id')
+                    ->required()
+                    ->numeric(),
+                Forms\Components\TextInput::make('dokter_id')
+                    ->required()
+                    ->numeric(),
+                Forms\Components\DatePicker::make('tanggal_periksa')
+                    ->required(),
+                Forms\Components\TextInput::make('jam_periksa')
+                    ->required(),
+                Forms\Components\Textarea::make('keluhan')
+                    ->required()
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -33,7 +43,24 @@ class PemeriksaanResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('pasien_id')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('dokter_id')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('tanggal_periksa')
+                    ->date()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('jam_periksa'),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //

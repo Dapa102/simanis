@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pemeriksaan', function (Blueprint $table) {
+        Schema::create('pembaca', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pasien_id')->constrained('pasien')->cascadeOnDelete();
-            $table->foreignId('dokter_id')->constrained('dokter')->cascadeOnDelete();
-            $table->date('tanggal_periksa');
-            $table->text('keluhan');
+
+            $table->string('nama');
+            $table->string('email');
+            $table->string('telepon');
+
             $table->timestamps();
         });
     }
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pemeriksaan');
+        Schema::dropIfExists('pembaca');
     }
 };

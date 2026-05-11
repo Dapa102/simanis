@@ -2,7 +2,7 @@ services:
   php:
     build:
       context: ./php
-    container_name: simanis_php
+    container_name: simanis-2026_php
     volumes:
       - ./src:/var/www/html
     environment:
@@ -18,7 +18,7 @@ services:
   nginx:
     build:
       context: ./nginx
-    container_name: simanis_nginx
+    container_name: simanis-2026_nginx
     ports:
       - "443:443"
       - "80:80"
@@ -36,7 +36,7 @@ services:
 
   db:
     image: mariadb:10.11
-    container_name: simanis_db
+    container_name: simanis-2026_db
     ports:
       - "13306:3306"
     environment:

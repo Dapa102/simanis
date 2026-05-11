@@ -18,6 +18,9 @@ class DatabaseSeeder extends Seeder
             PasienSeeder::class,
             DokterSeeder::class,
             PemeriksaanSeeder::class,
+            PustakawanSeeder::class,
+            PembacaSeeder::class,
+            BukuSeeder::class,
         ]);
     }
 }

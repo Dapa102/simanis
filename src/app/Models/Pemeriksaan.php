@@ -6,12 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pemeriksaan extends Model
 {
-    protected $table = 'pemeriksaan';
+     protected $table = 'pemeriksaan';
 
     protected $fillable = [
         'pasien_id',
         'dokter_id',
         'tanggal_periksa',
+        'jam_periksa',
         'keluhan',
     ];
 

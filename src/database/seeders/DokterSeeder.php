@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Dokter;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DokterSeeder extends Seeder
@@ -12,7 +13,7 @@ class DokterSeeder extends Seeder
      */
     public function run(): void
     {
-         Dokter::create([
+        Dokter::create([
             'nama' => 'Dr Andi',
             'spesialis' => 'Umum',
             'telepon' => '08123456789',
